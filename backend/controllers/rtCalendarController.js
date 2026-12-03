@@ -185,12 +185,11 @@ const insertEvent = (event) => {
   const scope = "https://www.googleapis.com/auth/calendar"
   const calendar = google.calendar({ version: "v3" })
 
-  const auth = new google.auth.JWT(
-    credentials.client_email,
-    null,
-    credentials.private_key,
-    scope,
-  )
+  const auth = new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: scope,
+  })
 
   try {
     let response = calendar.events.insert({
@@ -251,12 +250,11 @@ const deleteEvent = async (eventId) => {
   const scope = "https://www.googleapis.com/auth/calendar"
   const calendar = google.calendar({ version: "v3" })
 
-  const auth = new google.auth.JWT(
-    credentials.client_email,
-    null,
-    credentials.private_key,
-    scope,
-  )
+  const auth = new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: scope,
+  })
 
   try {
     let response = await calendar.events.delete({
@@ -301,12 +299,11 @@ export const getGoogleCalendarEvents = async () => {
   const scope = "https://www.googleapis.com/auth/calendar"
   const calendar = google.calendar({ version: "v3" })
 
-  const auth = new google.auth.JWT(
-    credentials.client_email,
-    null,
-    credentials.private_key,
-    scope,
-  )
+  const auth = new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: scope,
+  })
 
   const calendarId = process.env.CALENDAR_ID
   let startTime = moment().subtract(1, "months").format()
@@ -355,12 +352,11 @@ const getCalendarList = async () => {
   const scope = "https://www.googleapis.com/auth/calendar"
   const calendar = google.calendar({ version: "v3" })
 
-  const auth = new google.auth.JWT(
-    credentials.client_email,
-    null,
-    credentials.private_key,
-    scope,
-  )
+  const auth = new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: scope,
+  })
 
   try {
     let response = await calendar.calendarList.list({
