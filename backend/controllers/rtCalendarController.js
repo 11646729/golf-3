@@ -178,7 +178,7 @@ export const getRTCalendarEvents = async (req, res) => {
 // -------------------------------------------------------
 // Insert new event to Google Calendar
 // -------------------------------------------------------
-const insertEvent = (event) => {
+const insertEvent = async (event) => {
   // Provide the required configuration
   const credentials = JSON.parse(process.env.CREDENTIALS)
   const calendarId = process.env.CALENDAR_ID
@@ -192,13 +192,13 @@ const insertEvent = (event) => {
   })
 
   try {
-    let response = calendar.events.insert({
+    let response = await calendar.events.insert({
       auth: auth,
       calendarId: calendarId,
       resource: event,
     })
 
-    if (response["status"] === 200 && response["statusText"] === "OK") {
+    if (response["status"] === 200) {
       return 1
     } else {
       return 0
